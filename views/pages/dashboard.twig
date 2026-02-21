@@ -1,0 +1,118 @@
+{% extends "../layout/base.twig" %}
+{% block style %}<link rel="stylesheet"
+ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+ <link rel="stylesheet"
+ href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
+{% endblock %}
+{% block script %}
+    <script src="/static/js/dashboard.js" defer></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="/static/js/map.js" defer></script>
+{% endblock %}
+{% block h1 %} <h1 class="page-title
+">RecruitMatch
+<span class="welcome">
+{% if company.firstName %}
+  <p>Bonjour {{ company.firstName }}<span class="u-uppercase">{% if company.lastName %} {{ company.lastName }}{% endif %}</span></p>
+{% else %}
+  <p>Bienvenue <span class="u-uppercase">{{ company.companyName }}</span></p>
+{% endif %}
+</span>
+</h1> {% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <div class="column jobs">
+    <div class="column-image job">
+      <h2>Postes</h2>
+    </div>
+    <div class="page-links">
+      <a class="app-links" href="/job/new">Créer un profil de poste</a>
+    </div>
+      {% for job in jobs %}
+        <div class="card job-card"
+     data-id="{{ job.id }}"
+     ondragover="allowDrop(event)"
+     ondrop="dropCandidate(event)">
+          <strong class="dashboard-reference">{{ job.reference }}</strong><br>
+          <span class="dashboard-title">{{ job.title }}</span><br>
+          <span class="dashboard-city">{{ job.city }}</span>
+
+        <div class="match-indicator {{ job.matchColor }}">
+        {{ job.matchCount }} match candidat(s)
+        </div>
+
+          <div class="assigned-list">
+            {% for assignment in job.assignments %}
+              <div class="mini-candidate">
+
+                <div class"mini-candidate-content">
+                  {{ assignment.candidate.firstName}}
+                  <span class="name">{{ assignment.candidate.lastName}}</span> — score {{ assignment.candidate.score }}
+                </div>
+
+                <div class"mini-candidate-btn">
+                    <button class="dashboard-btn" onclick="unassign({{ assignment.candidate.id }})">Dissocier</button>
+                </div>
+
+              </div>
+            {% else %}
+              <div class="empty">aucun candidat</div>
+            {% endfor %}
+          </div>
+          <div>
+      </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="center">
+      <img class="column-image" src="/static/assets/img/Cover-Boussole.jpg" alt="">
+    <div id="map" class="map">
+
+    </div>
+    </div>
+
+    <div class="column candidates">
+      <div class="column-image candidate">
+        <h2>Candidats</h2>
+      </div>
+      <div class="page-links">
+        <a class="app-links" href="/candidate/new">Créer un profil candidat</a>
+      </div>
+      {% for candidate in candidates %}
+        <div class="card candidate-card" data-id="{{ candidate.id }}" draggable="true">
+          <span class="dashboard-title">{{ candidate.firstName }} <span class="name">{{ candidate.lastName }}</span></span><br>
+          <span class="dashboard-city">{{ candidate.city }}</span>
+
+      {% if candidate.bestScore > 0 %}
+          <div class="match-indicator {{ candidate.matchColor }}">
+            {{ candidate.bestJobTitle }} - {{ candidate.bestJobReference }}
+            <br>
+            Score : {{ candidate.bestScore }}
+          </div>
+        {% else %}
+          <div class="empty">
+            Aucun poste pertinent
+          </div>
+      {% endif %}
+
+      </div>
+      {% endfor %}
+
+    </div>
+
+  </div>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+  </div>
+  {% endblock %}
+
+
+
+

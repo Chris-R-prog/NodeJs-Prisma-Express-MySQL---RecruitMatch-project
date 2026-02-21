@@ -1,0 +1,191 @@
+@use "../abstracts/mixins" as m;
+@use "../abstracts/variables" as v;
+@use "../abstracts/breakpoints" as b;
+
+.main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 3rem;
+}
+
+.recruitmatch {
+  font-size: 1.5rem;
+  color: v.$white-ink;
+}
+
+.image {
+  width: 100%;
+  max-width: 90rem;
+  margin-block: 2rem;
+}
+
+.page-jobs {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url("../assets/img/cible.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.candidates-jobs-container {
+  width: 100%;
+  max-width: 90rem;
+  background: v.$white-ink;
+  padding: 3rem;
+  border-radius: v.$radius;
+  box-shadow: 0 0.8rem 2.5rem rgba(0, 0, 0, 0.06);
+
+  &-blue {
+    background: linear-gradient(135deg, v.$blue-200, v.$white-ink);
+  }
+}
+
+.job-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid v.$blue-100;
+}
+
+.job-display {
+  font-size: 1.3rem;
+}
+
+.liste-vide {
+  color: v.$black-paper;
+  font-size: 1.3rem;
+}
+
+.candidate-item {
+  padding: 1.2rem 0;
+  border-bottom: 1px solid v.$blue-100;
+}
+
+.openCandidate {
+  text-align: left;
+  width: 100%;
+  text-decoration: none;
+  font-size: 1.3rem;
+  color: v.$black-paper;
+  padding: 0.5rem 1rem;
+  border-radius: v.$radius-s;
+  font-weight: 400;
+  cursor: pointer;
+  transition: 0.2s ease;
+  background: linear-gradient(135deg, v.$blue-100, v.$blue-200);
+  border: 1px solid v.$blue-200;
+}
+
+.openCandidate:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.openCandidate:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.name {
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.city {
+  font-style: italic;
+}
+
+.skills {
+  color: v.$blue-600;
+}
+
+.job-reference {
+  text-align: center;
+  display: inline-block;
+  min-width: 11rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  background-color: v.$blue-100;
+  padding: 0.5rem 0.8rem;
+  border-radius: v.$radius-s;
+  margin-right: 1.5rem;
+}
+
+.job-city {
+  font-style: italic;
+}
+
+.item-actions {
+  display: flex;
+}
+
+.btn {
+  text-decoration: none;
+  font-size: 1.1rem;
+  border: none;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: v.$radius-s;
+  font-weight: 400;
+  cursor: pointer;
+  transition: 0.2s ease;
+  margin: 1.5rem 1rem;
+}
+
+.delete {
+  font-size: 1rem;
+  background: linear-gradient(135deg, v.$danger, v.$danger-gradient);
+  border: 1px solid v.$danger-gradient;
+}
+
+.update {
+  background: linear-gradient(135deg, v.$blue-200, v.$blue-400);
+  border: 1px solid v.$blue-400;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.page-links {
+  font-size: 1.3rem;
+  text-align: center;
+}
+.app-links {
+  color: v.$blue-600;
+  display: inline-block;
+  text-decoration: none;
+  margin-block: 1rem;
+  padding: 0.5rem 1rem;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    color: v.$link-color;
+    transform: translateY(-2px);
+  }
+}
+
+.candidate-card {
+  cursor: pointer;
+  padding: 1rem;
+  border-radius: 12px;
+  background: #f5f5f5;
+  transition: 0.2s;
+
+  &:hover {
+    transform: scale(1.02);
+    background: #eee;
+  }
+}

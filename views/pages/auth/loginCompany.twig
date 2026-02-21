@@ -1,0 +1,29 @@
+{% extends "../../layout/auth.twig"%}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+
+<h1 class="login-title">Connexion</h1>
+
+<form class="login-form" method="post">
+<div class="field">
+  <input id="siret" name="siret" placeholder="Obligatoire" maxlength="14">
+  <label for="siret">Siret de la société</label>
+</div>
+<div class="field">
+  <input id="password" type="password" name="password" placeholder="Obligatoire">
+  <label for="password">Mot de passe</label>
+  <button type="button" class="toggle" data-target="password"><img class="eye" src="/static/assets/logo/eye-low-vision.svg" alt="visualiser le mot de passe"></button>
+</div>  
+
+  <button class="submit">Se connecter</button>  
+
+  <a class="login-link" href="/register">Pour créer un compte</a>
+</form>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+{% endblock %}

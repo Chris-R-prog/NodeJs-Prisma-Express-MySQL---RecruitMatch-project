@@ -1,0 +1,55 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
+
+.section-display__content {
+    width: 100%;
+    max-width: 1100px;
+    margin-inline: auto;
+    padding-inline: v.$pad; 
+}
+
+.portfolio-presentation {
+    color: v.$white-ink;
+    font-size: 2rem;
+    text-align: justify;
+    margin-inline: 2rem;
+
+    @media only screen and (max-width: 75.32em) {
+        font-size: 1.8rem;
+        }
+
+    @media only screen and (max-width: 33.18em) {
+        font-size: 1.6rem;
+        }
+}
+
+.text-blue1 {
+    font-size: 2.2rem;
+    color: v.$blue-200;
+
+    @media only screen and (max-width: 75.32em) {
+        font-size: 2rem;
+        }
+
+    @media only screen and (max-width: 33.18em) {
+        font-size: 1.8rem;
+        }
+}
+
+.download {
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.logo-container{
+  width: 5rem;
+  height: 5rem;
+  margin-right: 2rem;
+
+  @media only screen and ( max-width: 75.32em) {
+  width: 4.7rem;
+  height: 4.7rem;
+  }
+}

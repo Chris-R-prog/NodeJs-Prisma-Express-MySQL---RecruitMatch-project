@@ -1,0 +1,66 @@
+{% extends "../../layout/auth.twig" %}
+
+{% block content %}
+    <h1 class="login-title">Inscription</h1>
+
+<form class="login-form" action="/register" method="POST">
+
+    <div class="field">
+        <input type="text"
+               id="companyName"
+               name="companyName"
+               placeholder="obligatoire"
+               value="{{ formData.companyName | default('') }}">
+               <label for="companyName">Nom de la société</label>
+    </div>
+
+    <div class="field">
+        <input type="text"
+               id="lastName"
+               name="lastName"
+               placeholder="facultatif"
+               value="{{ formData.lastName | default('') }}">
+        <label for="lastName">Votre nom</label>
+    </div>
+
+    <div class="field">
+        <input type="text"
+               id="firstName"
+               name="firstName"
+               placeholder="facultatif"
+               value="{{ formData.firstName | default('') }}">
+        <label for="firstName">Votre prénom</label>
+    </div>
+
+    <div class="field">
+        <input type="text"
+               name="siret"
+               id="siret"
+               placeholder="obligatoire"
+               maxlength="14"
+               value="{{ formData.siret | default('') }}">
+        <label for="siret">SIRET de votre société</label>
+    </div>
+
+    <div class="field">
+        <input type="password" id="password" name="password" placeholder="obligatoire">
+        <label for="password">Votre mot de passe</label>
+        <button type="button" class="toggle" data-target="password"><img class="eye" src="/static/assets/logo/eye-low-vision.svg" alt="visualiser le mot de passe"></button>
+    </div>
+
+    <div class="field">
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="obligatoire">
+        <label for="confirmPassword">Confirmez votre mot de passe</label>
+        <button type="button" class="toggle" data-target="password"><img class="eye" src="/static/assets/logo/eye-low-vision.svg" alt="visualiser le mot de passe"></button>
+    </div>
+
+    <div>
+        <button class="submit" type="submit">Envoyer</button>
+    </div>
+</form>
+<a class="login-link" href="/login">Retour à la page login</a>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+{% endblock %}

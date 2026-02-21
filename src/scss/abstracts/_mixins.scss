@@ -1,0 +1,58 @@
+@use "../abstracts/variables" as v;
+
+@mixin clearfix {
+  // on insère un pseudo élément après un élément pour remettre à zéro les floats
+  &::after {
+    content: ""; //obligatoire sinon le sudo élément n'apparaîtra pas sur la page
+    display: table;
+    clear: both; // on supprime float left et right
+  }
+}
+
+@mixin gradient-black {
+  background: linear-gradient(90deg, v.$black-bg 0%, v.$black-gradient 60%);
+  background-size: 140% 160%;
+  background-repeat: no-repeat;
+  background-position: 10% 0;
+}
+
+@mixin gradient-bubble {
+  background: linear-gradient(
+    90deg,
+    rgba(v.$blue-200, 0.2),
+    rgba(v.$white-ink, 0.2)
+  );
+}
+
+@mixin bp($size) {
+  @if $size == sm {
+    @media (min-width: 640px) {
+      @content;
+    }
+  }
+  @if $size == md {
+    @media (min-width: 840px) {
+      @content;
+    }
+  }
+  @if $size == lg {
+    @media (min-width: 1024px) {
+      @content;
+    }
+  }
+}
+
+@mixin container($max: v.$container, $pad: v.$gap) {
+  width: 100%;
+  max-width: $max;
+  margin-inline: auto;
+  padding-inline: $pad;
+}
+
+@mixin gradient-var($from, $angle: 15deg, $step: 15%) {
+  background: linear-gradient(
+    $angle,
+    #{$from},
+    color-mix(in oklab, #{$from}, white $step)
+  );
+}

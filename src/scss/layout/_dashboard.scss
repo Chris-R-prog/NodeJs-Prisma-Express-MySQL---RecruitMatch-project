@@ -1,0 +1,211 @@
+@use "../abstracts/mixins" as m;
+@use "../abstracts/variables" as v;
+@use "../abstracts/breakpoints" as b;
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: v.$gap;
+
+  grid-template-areas: "jobs map candidates";
+}
+
+@media (max-width: 900px) {
+  .dashboard {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+      "jobs candidates"
+      "map map";
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "jobs"
+      "candidates"
+      "map";
+  }
+}
+
+.welcome {
+  color: v.$white-ink;
+  text-transform: capitalize;
+}
+
+.column {
+  background: linear-gradient(135deg, v.$blue-100, transparent);
+  padding: 1.5rem;
+  border-radius: v.$radius;
+}
+
+.column-image {
+  height: 12.6rem;
+  width: 100%;
+  border-radius: v.$radius;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3rem;
+}
+
+.job {
+  grid-area: jobs;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("../assets/img/cible.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.dashboard-reference {
+  text-align: center;
+  display: inline-block;
+  min-width: 10rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: v.$blue-100;
+  padding: 0.2rem 0.5rem;
+  border-radius: v.$radius-s;
+}
+
+.dashboard-title {
+  display: inline-block;
+  font-size: 1.5rem;
+  margin: 0.8rem 0.3rem 0 0;
+  font-weight: 500;
+}
+
+.dashboard-city {
+  font-size: 1.2rem;
+  margin: 0.8rem 0.3rem 0 0;
+  font-style: italic;
+}
+
+.candidate {
+  grid-area: candidates;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("../assets/img/profils.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.center {
+  grid-area: map;
+  background: linear-gradient(135deg, v.$blue-100, transparent);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+}
+
+.card {
+  background: linear-gradient(135deg, v.$blue-50, white);
+  padding: 10px;
+  border-radius: v.$radius-s;
+  margin-bottom: 10px;
+  cursor: grab;
+}
+
+.assigned-list {
+  margin-top: 8px;
+}
+
+.mini-candidate {
+  background: v.$blue-100;
+  padding: 4px 6px;
+  border-radius: v.$radius-s;
+  margin-bottom: 4px;
+  font-size: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.match-indicator {
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 1.2rem;
+}
+
+.dashboard-btn {
+  background: linear-gradient(135deg, v.$blue-400, v.$blue-300);
+  border: 1px solid v.$blue-300;
+  padding: 0 0.3rem;
+  border-radius: v.$radius-s;
+  color: v.$white-ink;
+}
+
+.empty {
+  color: v.$danger-gradient;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 1.2rem;
+}
+
+.red {
+  background: #f8d7da;
+  color: v.$danger-gradient;
+  border: 1px solid v.$danger-gradient;
+}
+.orange {
+  background: #fff3cd;
+  color: #664d03;
+  border: 1px solid #664d03;
+}
+.green {
+  background: #d1e7dd;
+  color: #0f5132;
+  border: 1px solid #0f5132;
+}
+
+.job-card.hover {
+  outline: 2px dashed #0d6efd;
+}
+
+#map {
+  height: 400px;
+  width: 100%;
+  border-radius: v.$radius-s;
+  margin-top: 20px;
+}
+
+.marker-cluster,
+.custom-cluster {
+  background: transparent;
+}
+
+.cluster {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  border: 3px solid white;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+/* couleurs dynamiques */
+.cluster.green {
+  background: #198754;
+}
+.cluster.orange {
+  background: #ffc107;
+}
+.cluster.red {
+  background: #dc3545;
+}
+
+.map {
+  border: 1px solid v.$blue-600;
+}

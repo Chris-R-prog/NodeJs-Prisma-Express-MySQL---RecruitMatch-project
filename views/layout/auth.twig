@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Authentification{% endblock %}</title>
+    {% block style %}<link rel="stylesheet" href="/static/css/main.css">{% endblock %}
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+        <img src="/static/assets/logo/logo.svg" alt="Company logo">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+    {% block script %}
+        <script>
+        document.querySelectorAll(".toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const input = document.getElementById(btn.dataset.target);
+            input.type = input.type === "password" ? "text" : "password";
+        });
+        });
+        </script>
+    {% endblock %}
+
+
+</html>
+
+

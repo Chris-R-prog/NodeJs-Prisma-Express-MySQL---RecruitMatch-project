@@ -1,0 +1,50 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
+
+.contact {
+  margin-inline: 2rem;
+  font-size: 1.4rem;
+  background-image: linear-gradient(
+      105deg,
+      rgba(v.$blue-100, 1) 0%,
+      rgba(v.$blue-100, 1) 55%,
+      transparent 55%
+    ),
+    url(./assets/img/image-fond.png);
+  background-size: cover;
+  border-radius: v.$radius;
+  box-shadow: 0 1.5rem 4rem rgba(v.$black-paper, 0.2);
+
+  @media only screen and (max-width: 56.26em) {
+    background-image: linear-gradient(
+        105deg,
+        rgba(v.$blue-100, 0.9) 0%,
+        rgba(v.$blue-100, 0.9) 70%,
+        transparent 65%
+      ),
+      url(./assets/img/image-fond.png);
+    background-size: cover;
+  }
+
+  @media only screen and (max-width: 48em) {
+    background-image: linear-gradient(
+      105deg,
+      rgba(v.$blue-100, 0.9) 0%,
+      rgba(v.$blue-100, 0.9) 100%
+    );
+    background-size: cover;
+  }
+
+  &__form {
+    width: 70%;
+    padding: 3rem 5rem;
+
+    @media only screen and (max-width: 56.26em) {
+      width: 85%;
+    }
+
+    @media only screen and (max-width: 48em) {
+      width: 100%;
+    }
+  }
+}

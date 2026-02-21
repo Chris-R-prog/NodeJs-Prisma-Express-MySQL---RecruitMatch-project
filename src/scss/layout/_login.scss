@@ -1,0 +1,74 @@
+@use "../abstracts/mixins" as m;
+@use "../abstracts/variables" as v;
+@use "../abstracts/breakpoints" as b;
+
+.auth-page {
+  background-color: v.$muted;
+}
+
+.auth-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30%;
+  background: linear-gradient(to right, v.$blue-dark, v.$blue-dark-2);
+  background-color: v.$blue-dark;
+  padding: 2.5rem;
+  border-radius: v.$radius;
+  text-align: center;
+}
+
+.login-title {
+  text-align: center;
+  color: v.$white-ink;
+  padding: 1.7rem;
+  font-size: 2rem;
+  letter-spacing: 0.5rem;
+}
+
+.login-link {
+  color: v.$blue-100;
+  text-decoration: none;
+  font-size: 1.3rem;
+  letter-spacing: 0.3rem;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    color: v.$link-color;
+    transform: translateY(-3px);
+  }
+}
+
+.login-text {
+  color: v.$white-ink;
+  padding: 0.5rem;
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+/* OEIL PASSWORD */
+.toggle {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.eye {
+  width: 1.5rem;
+  fill: v.$blue-dark;
+}

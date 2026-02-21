@@ -1,0 +1,140 @@
+@use "../abstracts/mixins" as m;
+@use "../abstracts/variables" as v;
+@use "../abstracts/breakpoints" as b;
+
+.form-reference {
+  margin-bottom: 3.5rem;
+}
+
+.field {
+  position: relative;
+  margin-bottom: 1.6rem;
+}
+
+.field textarea + label {
+  top: 2rem;
+  transform: none;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  margin: 1rem 0;
+  padding: 1rem 2.8rem 1rem 1rem; // espace pour l'oeil
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  outline: none;
+  background: white;
+}
+
+/* LABEL */
+.field label {
+  position: absolute;
+  top: 50%;
+  left: 0.8rem;
+  transform: translateY(-50%);
+  background: white;
+  display: inline-block;
+  padding: 0 0.3rem;
+  color: #777;
+  font-size: 1rem;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.field-file label {
+  position: static; // 🔥 IMPORTANT
+  transform: none;
+  display: inline-block;
+  margin: 1rem 0;
+  padding: 0.3rem 0.5rem;
+  font-size: 1.1rem;
+  border-radius: v.$radius-s;
+  color: v.$submit-blue;
+  background: white;
+}
+
+.field select {
+  width: 100%;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: v.$radius-s;
+  font-size: 1.1rem;
+  background: white;
+  appearance: none;
+}
+
+/* FLOAT */
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label {
+  top: -0.8rem;
+  border-radius: v.$radius-s;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+  color: v.$blue-400;
+}
+
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label {
+  top: -2rem;
+}
+
+.field-file {
+  margin-top: 1rem;
+}
+
+/* wrapper */
+.file-wrapper {
+  position: relative;
+  border: 1px solid v.$blue-100;
+  border-radius: v.$radius-s;
+  padding: 0.6rem;
+  background: white;
+}
+
+/* vrai input invisible */
+.file-wrapper input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* texte visible */
+.file-text {
+  color: v.$black-paper;
+  font-size: 0.95rem;
+}
+
+/* label toujours flottant pour select */
+.field select + label {
+  top: -0.8rem;
+  border-radius: v.$radius-s;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+  color: v.$blue-400;
+}
+
+/* BOUTON */
+.submit {
+  margin-block: 1rem 2rem;
+  border: none;
+  padding: 0.6rem 0.6rem;
+  border-radius: v.$radius-s;
+  background: v.$submit-blue;
+  color: white;
+  letter-spacing: 0.2rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: v.$blue-300;
+  box-shadow: 0 0 0 2px rgba(59, 91, 219, 0.15);
+}

@@ -1,0 +1,33 @@
+@use "sass:map";
+@use "sass:color";
+
+// Palette du site 
+$colors: (
+    primary:   rgb(72, 142, 208),   //Couleur principale du dégradé      
+    accent:    rgb(39, 170, 225),   // Couleur claire      
+    secondary: rgb(0, 17, 72),   // couleur de fond sombre
+    surface:   rgb(247, 247, 247),
+    gradient-surface: rgb(203, 213, 225),
+    text-light:rgb(226, 232, 240),   //couleur de texte fond foncé
+    text-dark: rgb(34, 34, 34),       // couleur de texte fond claire     
+    muted: rgba(226,232,240,.15), // bleu-gris doux
+);
+
+$form:(
+    form-bg: color.mix(#fff, map.get($colors, primary), 88%),
+    form-fg:          map.get($colors, text-dark),
+    form-border:      color.change(map.get($colors, primary), $alpha: .35),
+    form-bg-autofill: color.mix(white, map.get($colors, primary), 82%),
+    form-focus:       map.get($colors, primary),
+    form-placeholder: color.mix(color.mix(white, map.get($colors, text-dark), 65%),map.get($colors, primary), 20%)
+);
+
+:root {
+    @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+    }
+    @each $name, $value in $form {
+    --color-#{$name}: #{$value};
+    }
+}
+

@@ -1,0 +1,50 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
+
+.row {
+    max-width: v.$grid-width;
+    //background-color: #eee;
+    //color: #eee;
+    margin: 0 auto;
+
+    &:not(:last-child) {
+        margin-bottom: v.$gutter-vertical ;
+    }
+
+    @include m.clearfix;
+
+    [class^="col-"] {// reg-ex on sélectionne toutes les colonnes commençant par col si on voulait sélectionner les éléments qui finissent par qqch c'est $
+        //background-color: orangered;
+        float: left;
+
+        &:not(:last-child) {
+        margin-right: v.$gutter-horizontal;
+        }
+    }
+
+    .col-1-of-2 {
+        width: calc((100% - #{v.$gutter-horizontal}) / 2);
+    }
+
+    .col-1-of-3 {
+        width: calc((100% - 2 * #{v.$gutter-horizontal}) / 3);
+    }
+
+    .col-2-of-3 {
+        width: calc(2 * ((100% - 2 * #{v.$gutter-horizontal}) / 3) + #{v.$gutter-horizontal});
+    }
+
+    .col-1-of-4 {
+        width: calc((100% - 3* #{v.$gutter-horizontal}) / 4);
+    }
+
+    .col-2-of-4 {
+        width: calc(2* ((100% - 3* #{v.$gutter-horizontal}) / 4) + #{v.$gutter-horizontal});
+    }
+
+    .col-3-of-4 {
+        width: calc(3* ((100% - 3* #{v.$gutter-horizontal}) / 4) + (2 * #{v.$gutter-horizontal}));
+    }
+
+}
+

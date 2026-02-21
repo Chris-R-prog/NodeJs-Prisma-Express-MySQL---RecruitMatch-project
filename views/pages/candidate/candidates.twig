@@ -1,0 +1,77 @@
+{% extends "../../layout/base.twig" %}
+{% block script %}<script src="/static/js/modal.js" defer></script>{% endblock %}
+{% block h1 %} 
+  <h1 class="title-image candidate">Profils Candidats</h1> 
+{% endblock %}
+
+{% block content %}
+  <div class="candidates-jobs-container">
+    <ul>
+        {% for c in candidates %}
+        <li class="candidate-item">
+            <button 
+            type="button"
+            class="openCandidate"
+            data-id="{{ c.id }}"
+            data-firstname="{{ c.firstName }}"
+            data-lastname="{{ c.lastName }}"
+            data-email="{{ c.email }}"
+            data-age="{{ c.age }}"
+            data-gender="{{ c.gender }}"
+            data-skills="{{ c.skills }}"
+            data-city="{{ c.city }}"
+            data-avatar="{{ c.avatar }}"
+            >
+            {{ c.firstName }}  <span class="name">{{ c.lastName }}</span> — 
+            <span class="city">{{ c.city }}</span> — 
+            <span class="skills">{{ c.skills }}
+            </button>
+
+        </li>
+        {% else %}
+        <li class="liste-vide">Aucun candidat</li>
+        {% endfor %}
+    </ul>
+    <div class="page-links">
+        <a class="app-links" href="/candidate/new">Créer un profil</a>
+        <a class="app-links" href="/dashboard">Retour au Dashboad</a>
+    </div>
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+    {% if success == "created" %}
+    <p class="success">Le profil candidat a bien été créé</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block modal %}
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <button class="closeModal" id="closeModal">✖</button>
+
+    <div class="modal-body" id="modalBody" class="">
+      
+        <img id="modalAvatar" class="avatar" src="" alt="Avatar">
+
+        <h2 class="name modal-text" id="modalName"></h2>
+        <p class="modal-text" id="modalGender"></p>
+        <p class="modal-text" id="modalEmail"></p>
+        <p class="modal-text" id="modalAge"></p>
+        <p class="modal-text skills" id="modalSkills"></p>
+        <p class="modal-text city" id="modalCity"></p>
+
+        <div class="item-actions">
+            <a id="modalEdit" class="btn update">Modifier</a>
+
+            <form id="modalDeleteForm" method="POST">
+                <button type="submit" class="btn delete">Supprimer</button>
+            </form>
+        </div>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

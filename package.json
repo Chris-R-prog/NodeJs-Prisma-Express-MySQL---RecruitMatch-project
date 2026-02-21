@@ -1,0 +1,32 @@
+{
+  "name": "recruitmatch",
+  "version": "1.0.0",
+  "description": "Application recrutement chasseur de tête",
+  "repository": {
+    "type": "git",
+    "url": "RecruitMatch"
+  },
+  "license": "ISC",
+  "author": "Christel",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon src/app.js",
+    "sass": "sass --watch src/scss/main.scss public/css/main.css"
+  },
+  "dependencies": {
+    "@prisma/adapter-mariadb": "^7.4.0",
+    "@prisma/client": "^7.4.0",
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "multer": "^2.0.2",
+    "twig": "^1.17.1"
+  },
+  "devDependencies": {
+    "prisma": "^7.4.0",
+    "sass": "^1.97.3"
+  }
+}

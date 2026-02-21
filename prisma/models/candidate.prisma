@@ -1,0 +1,22 @@
+model Candidate {
+    id          Int @id @default(autoincrement())
+    lastName    String
+    firstName   String
+    email       String @unique
+    password    String
+    age         Int?
+    gender      String?
+
+    skills      String?
+    city        String?
+    latitude    Float?
+    longitude   Float?
+
+    avatar      String?
+
+    companyId   Int
+    company     Company @relation(fields: [companyId], references: [id])
+    assignment  Assignment?
+
+    createdAt DateTime @default(now())
+}

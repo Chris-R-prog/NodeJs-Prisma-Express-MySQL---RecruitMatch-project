@@ -1,0 +1,53 @@
+{% extends "../../layout/base.twig" %}
+{% block script %}<script src="/static/js/modal.js" defer></script>{% endblock %}
+{% block h1 %} 
+  <h1 class="title-image job">Postes à pourvoir</h1> 
+{% endblock %}
+{% block content %}
+  <div class="candidates-jobs-container">
+      <ul>
+        {% for j in jobs %}
+        <li class="job-item">
+          <div class="job-display">
+            <span class="job-reference">{{ j.reference }}
+            </span> <span class="job-title">{{ j.title }}</span> — 
+            <span class="job-city">{{ j.city }}</span>
+          </div>
+
+          <div class="item-actions">
+            <a class="btn update" href="/job/{{ j.id }}/update">Modifier</a>
+            <form action="/job/{{ j.id }}/delete" method="POST" style="display:inline;">
+            <button class="btn delete" type="submit">Supprimer</button>
+            </form>
+          </div>
+        </li>
+        {% else %}
+        <li class="liste-vide">Aucun poste</li>
+        {% endfor %}
+    </ul>
+    <div class="page-links">
+      <a class="app-links" href="/job/new">Créer un Poste</a>
+      <span>|</span>
+      <a class="app-links" href="/dashboard">Retour au Dashboad</a>
+    </div>
+  {% if error %}
+      <p class="error">{{ error }}</p>
+  {% endif %}
+  {% if success == "created" %}
+    <p class="success">Le poste à pourvoir a bien été créé</p>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block modal %}
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <button id="closeModal">✖</button>
+
+    <div id="modalBody">
+      <!-- contenu injecté ici -->
+    </div>
+  </div>
+</div>
+{% endblock %}
+</main>

@@ -1,0 +1,18 @@
+model Job {
+    id          Int @id @default(autoincrement())
+    title       String
+    description String? @db.Text
+
+    reference   String @unique
+    skills      String?
+
+    city        String?
+    latitude    Float?
+    longitude   Float?
+
+    companyId   Int
+    company     Company @relation(fields: [companyId], references:[id])
+    assignments Assignment []
+
+    createdAt   DateTime @default(now())
+}

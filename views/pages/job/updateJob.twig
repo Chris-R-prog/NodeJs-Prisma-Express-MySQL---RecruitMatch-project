@@ -1,0 +1,60 @@
+{% extends "../../layout/base.twig" %}
+{% block bodyClass %}page-jobs{% endblock %}
+{% block h1 %} <h1 class="page-title" >Modification du profil de poste</h1> {% endblock %}
+
+{% block content %}
+    <div class="candidates-jobs-container candidates-jobs-container-blue">
+        <p class="job-reference form-reference">Référence : {{ job.reference }}</p>
+
+        <form action="/job/{{ job.id }}/update" method="POST">
+
+            <div class="field">
+                <input type="text"
+                    id="title"
+                    name="title"
+                    placeholder="obligatoire"
+                    value="{{ job.title | default('') }}">
+                <label for="title">Titre du poste</label>
+            </div>
+
+            <div class="field">
+                <textarea id="description" name="description" placeholder="facultatif">{{ job.description | default('') }}</textarea>
+                <label for="description">Descriptif du poste</label>
+            </div>
+
+            <div class="field">
+                <input type="text"
+                    id="skills"
+                    name="skills"
+                    placeholder="facultatif"
+                    value="{{ job.skills | default('') }}">
+                <label for="skills">Vos compétences (séparer par une virgule)</label>
+            </div>
+
+            <div class="field">
+                <input type="text"
+                    id="city"
+                    name="city"
+                    placeholder="facultatif"
+                    value="{{ job.city | default('') }}">
+                <label>Ville</label>
+            </div>
+
+            <div>
+                <button class="btn update" type="submit">Modification de la fiche de poste</button>
+                <a class="login-link" href="/job" class="cancel">Annuler</a>
+            </div>
+
+        </form>
+
+    <div class="page-links">
+        <a class="app-links" href="/job">Annuler</a>
+        <span>|</span>
+        <a class="app-links" href="/dashboard">Retour au Dashboard</a>
+    </div>
+
+</div>
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+
+@use "sass:map";
+
+$breakpoints: (
+  sm: 40em,   // 640px
+  md: 48em,   // 768px
+  lg: 64em,   // 1024px
+  xl: 80em,   // 1280px
+  '2xl': 96em // 1536px
+);
+
+// Helpers
+@function bp($name) {@return map.get($breakpoints, $name); }
+
+@mixin up($name) {
+    @media (min-width: bp($name)) { @content; }
+}
+
+@mixin down($name) {
+    @media (max-width: bp($name)) { @content; }
+}
+
+@mixin between($min, $max) {
+  // petite marge pour éviter l’overlap entre min/max
+    @media (min-width: bp($min)) and (max-width: calc(bp($max) - 0.02em)) { @content; }
+}

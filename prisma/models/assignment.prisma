@@ -1,0 +1,11 @@
+model Assignment {
+id          Int @id @default(autoincrement())
+
+candidateId Int @unique
+candidate   Candidate @relation(fields: [candidateId], references:[id])
+
+jobId       Int 
+job         Job @relation(fields: [jobId], references:[id])
+
+createdAt   DateTime @default(now())
+}

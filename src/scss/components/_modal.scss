@@ -1,0 +1,55 @@
+@use "../abstracts/mixins" as m;
+@use "../abstracts/variables" as v;
+@use "../abstracts/breakpoints" as b;
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &.hidden {
+    display: none;
+  }
+
+  .modal-content {
+    position: relative;
+    background: v.$blue-100;
+    padding: 2rem;
+    border-radius: v.$radius;
+    width: 40rem;
+  }
+
+  img.avatar {
+    width: 8rem;
+    height: 8rem;
+    border-radius: 50%;
+    object-fit: cover;
+
+    margin: 0 0 1rem 1rem;
+  }
+}
+
+.closeModal {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  color: v.$blue-300;
+  border: 2px solid v.$blue-300;
+  padding: 0.2rem;
+  border-radius: v.$radius-s;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  font-size: 1.2rem;
+}
+
+.modal-text {
+  margin: 0.8rem 1.5rem;
+}

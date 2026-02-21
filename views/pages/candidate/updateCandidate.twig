@@ -1,0 +1,122 @@
+{% extends "../../layout/base.twig" %}
+{% block h1 %} <h1 class="page-title">Modification du profil candidat</h1> {% endblock %}
+
+{% block content %}
+<div class="candidates-jobs-container candidates-jobs-container-blue">
+    <form action="/candidate/{{ candidate.id }}/update" method="POST" enctype="multipart/form-data">
+    <div class="u-margin-top-small"></div>
+        <div class="field">
+            <input type="text"
+                id="lastName"
+                name="lastName"
+                placeholder="obligatoire"
+                value="{{ candidate.lastName | default('') }}">
+            <label for="lastName">Nom du candidat</label>
+        </div>
+
+        <div class="field">
+
+            <input type="text"
+                id="firstName"
+                name="firstName"
+                placeholder="obligatoire"
+                value="{{ candidate.firstName | default('') }}">
+            <label for="firstName">Prénom du candidat</label>
+        </div>
+
+        <div class="field">
+            <select name="gender">
+                <option value="">--facultatif--</option>
+                <option value="mr" {{ candidate.gender is defined and candidate.gender == "mr" ? "selected" : "" }}>M.</option>
+                <option value="mrs" {{ candidate.gender is defined and candidate.gender == "mrs" ? "selected" : "" }}
+    >Mme</option>
+                <option value="mx" {{ candidate.gender is defined and candidate.gender == "mx" ? "selected" : "" }}
+    >Autre</option>
+            </select>
+            <label for="gender">Civilité</label>
+        </div>
+
+        <div class="field">
+            <input type="email"
+                name="email"
+                id="email"
+                placeholder="obligatoire"
+                value="{{ candidate.email | default('') }}">
+            <label for="email">Email du candidat</label>
+        </div class="field">
+
+        <div class="field">
+            <input type="number"
+                id="age"
+                name="age"
+                placeholder="facultatif"
+                value="{{ candidate.age | default('') }}">
+            <label for="age">Âge du candidat</label>
+        </div>
+
+        <div class="field">
+
+            <input type="text"
+                id="skills"
+                name="skills"
+                placeholder="facultatif"
+                value="{{ candidate.skills | default('') }}">
+            <label for="skills">Vos compétences (séparer par une virgule)</label>
+        </div>
+
+        <div class="field">
+            <input type="text"
+                id="city"
+                name="city"
+                placeholder="facultatif"
+                value="{{ candidate.city | default('') }}">
+            <label for="city">Ville de résidence</label>
+        </div>
+
+
+        <div class="field">
+            <input type="password" id="password" name="password" placeholder="facultatif">
+            <label for="password">Mot de passe</label>
+            <button type="button" class="toggle" data-target="password"><img class="eye" src="/static/assets/logo/eye-low-vision.svg" alt="visualiser le mot de passe"></button>
+        </div>
+
+        <div class="field">
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="facultatif">
+            <label for="confirmPassword">Confirmez le mot de passe</label>
+            <button type="button" class="toggle" data-target="password"><img class="eye" src="/static/assets/logo/eye-low-vision.svg" alt="visualiser le mot de passe"></button>
+        </div>
+<hr>
+        <div class="field field-file">
+            <label for="avatar">Avatar</label>
+            <div class="file-wrapper">
+                <input type="file" name="avatar" id="avatar">
+                <span class="file-text">Choisir une image…</span>
+            </div>
+        </div>
+
+    <div class="submit-btn">
+        <button class="btn update" type="submit">Création de la fiche candidat</button>
+    </div>
+</form>
+
+    <div class="page-links">
+        <a class="app-links" href="/candidate">Annuler</a>
+        <span>|</span>
+        <a class="app-links" href="/dashboard">Retour au Dashboard</a>
+    </div>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+</div>
+{% endblock %}
+{% block showpassword %}
+    <script>
+    document.querySelectorAll(".toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        input.type = input.type === "password" ? "text" : "password";
+    });
+    });
+    </script>
+{% endblock %}
