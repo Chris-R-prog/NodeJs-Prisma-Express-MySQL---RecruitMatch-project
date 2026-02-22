@@ -5,12 +5,13 @@ const prisma = new PrismaClient({ adapter });
 export async function authguard(req, res, next) {
   /// supression de la cession le temps du dev à supprimer pour la démo
   // 🔧 MODE DEV
-  if (process.env.NODE_ENV === "development") {
+  /*if (process.env.NODE_ENV === "development") {
     req.session.companyId = 1;
     return next();
   }
 
   //// penser à l'enlever !!!!!
+*/
 
   if (req.session.companyId) {
     try {

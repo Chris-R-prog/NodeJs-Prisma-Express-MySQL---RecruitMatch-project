@@ -49,9 +49,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const marker = L.marker([job.latitude, job.longitude], {
       matchColor: job.matchColor,
     }).bindPopup(`
-      <b>${job.title}</b><br>
-      ${job.city}<br>
-      ${job.reference}
+      <div class="job-popup">
+        <b>${job.title}</b><br>
+        <small>${job.reference}</small><br>
+        ${job.city}
+      </div>
   `);
 
     markers.addLayer(marker);
@@ -59,7 +61,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   map.addLayer(markers);
 
-  // 🟢 CANDIDATS
   candidatesData.forEach((c) => {
     if (!c.latitude) return;
 
